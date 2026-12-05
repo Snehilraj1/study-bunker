@@ -40,10 +40,40 @@ function Navbar() {
     </nav>
   )
 }
+
+function Main(){
+  return (
+  <main className="flex-1 min-h-0 p-4 grid grid-cols-1 lg:grid-cols-[1fr_1fr_340px] grid-rows-[1fr_1.15fr] gap-4">
+    
+    {/* 1. Ambient Mixer (Top-Left) */}
+    <section className="bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4">
+      Ambient Mixer
+    </section>
+
+    {/* 2. Pomodoro Timer (Top-Center) */}
+    <section className="bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4">
+      Pomodoro Timer
+    </section>
+
+    {/* 3. Vintage Phone (Right Column, spans 2 rows) */}
+    <aside className="lg:row-span-2 bg-[#0d1322] border-2 border-cyan-500/40 rounded-[28px] p-4">
+      Vintage Phone
+    </aside>
+
+    {/* 4. Task Checklist + Sticky Board (Bottom-Left, spans 2 columns) */}
+    <section className="lg:col-span-2 bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="border-r border-slate-800/80 pr-4">Task Checklist</div>
+      <div>Sticky Note Board</div>
+    </section>
+
+  </main>
+  )
+}
 function App() {
   return (
     <div className='h-screen w-screen flex flex-col overflow-hidden bg-[#070b14]'>
     <Navbar />
+    <Main />
     </div>
   )
 }
