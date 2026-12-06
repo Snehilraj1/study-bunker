@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 import { Pomodoro } from './components/Pomodoro'
+import { Checklist } from './components/Checklist'
 
 function LiveClock() {
   const [now, setNow] = useState(() => new Date());
@@ -62,8 +63,8 @@ function Main(){
     </aside>
 
     {/* 4. Task Checklist + Sticky Board (Bottom-Left, spans 2 columns) */}
-    <section className="lg:col-span-2 bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div className="border-r border-slate-800/80 pr-4">Task Checklist</div>
+    <section className="lg:col-span-2 bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-2 gap-4 min-h-0">
+      <div className="bunker-scroll border-r border-slate-800/80 pr-4 min-h-0"><Checklist /></div>
       <div>Sticky Note Board</div>
     </section>
 
@@ -71,7 +72,7 @@ function Main(){
   )
 }
 function App() {
-  
+
   return (
     <div className='h-screen w-screen flex flex-col overflow-hidden bg-[#070b14]'>
     <Navbar />
