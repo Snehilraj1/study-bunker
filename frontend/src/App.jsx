@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import './App.css'
+import { Pomodoro } from './components/Pomodoro'
 
 function LiveClock() {
   const [now, setNow] = useState(() => new Date());
@@ -52,7 +53,7 @@ function Main(){
 
     {/* 2. Pomodoro Timer (Top-Center) */}
     <section className="bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4">
-      Pomodoro Timer
+      <Pomodoro />
     </section>
 
     {/* 3. Vintage Phone (Right Column, spans 2 rows) */}
@@ -70,6 +71,7 @@ function Main(){
   )
 }
 function App() {
+  
   return (
     <div className='h-screen w-screen flex flex-col overflow-hidden bg-[#070b14]'>
     <Navbar />

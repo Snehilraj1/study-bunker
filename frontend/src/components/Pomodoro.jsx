@@ -1,0 +1,231 @@
+import { BluetoothConnected } from 'lucide-react';
+import { useState, useEffect } from 'react';
+
+export function Pomodoro() {
+    const [activeTab, setActiveTab] = useState('stopwatch');
+    const [timeSpent, setTimeSpent] = useState(0);
+    const [isRunning, setIsRunning] = useState(false);
+    const [timeLeft, setTimeLeft] = useState(0);
+    let chours = (Math.floor(timeLeft / 3600));
+    let cminutes = (Math.floor((timeLeft % 3600) / 60));
+    let cseconds = (Math.floor(timeLeft % 60));
+    const [inputH, setInputH] = useState('');
+    const [inputM, setInputM] = useState('');
+    const [inputS, setInputS] = useState('');
+    const [totaltime, setTotalTime] = useState(() => {
+      return Number(localStorage.getItem('totaltime')) || 0;
+    });
+
+    function handleTimeInput(value, setter, max = 99) {
+      const cleaned = value.replace(/\D/g, '').slice(0, 2);
+      if (cleaned === '') {
+        setter('');
+        return;
+      }
+      const num = Math.min(Number(cleaned), max);
+      setter(String(num));
+    }
+
+    function handleStartPause() {
+        if (isRunning) {
+            setIsRunning(false);
+            return;
+        }
+
+        // If resuming from a pause, don't recalculate from inputs
+        if (timeLeft > 0) {
+            setIsRunning(true);
+            return;
+        }
+
+        // Starting fresh from 0
+        const totalSeconds =
+            Number(inputH) * 3600 + Number(inputM) * 60 + Number(inputS);
+
+        if (totalSeconds > 0) {
+            setTimeLeft(totalSeconds);
+            setIsRunning(true);
+        }
+        }
+
+    useEffect(() => {
+    if (!isRunning) return;
+
+    const timerId = setInterval(() => {
+        if (activeTab === 'timer') {
+        setTimeLeft((prevTime) => {
+            if (prevTime <= 1) {
+            setIsRunning(false);
+            return 0;
+            }
+            return prevTime - 1;
+        });
+        } else {
+        setTimeSpent((prevTime) => prevTime + 1);
+        }
+
+        setTotalTime((prev) => prev + 1);
+    }, 1000);
+
+    return () => clearInterval(timerId);
+    }, [isRunning, activeTab]);
+
+
+    useEffect(
+      () => {localStorage.setItem('totaltime', String(totaltime))}, [totaltime]
+    )
+
+    return (
+        <>
+    <div className="flex flex-col justify-between h-full items-center">
+      <div className="flex justify-between w-full items-center mb-4">
+      <span className="text-xl font-bold text-white">Focus Clock</span>
+      <div className="flex gap-1 rounded-full bg-slate-900/90 border border-slate-800 p-1 text-xs font-medium">
+    <button
+      onClick={() => { setActiveTab('stopwatch'); setIsRunning(false); }}
+      className={`rounded-full px-3 py-1 transition-all ${
+        activeTab === 'stopwatch'
+          ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 shadow-[0_0_10px_rgba(34,211,238,0.2)]'
+          : 'text-slate-400 hover:text-slate-200 border border-transparent'
+      }`}
+    >
+      Stopwatch
+    </button>
+    <button
+      onClick={() => { setActiveTab('timer'); setIsRunning(false); }}
+      className={`rounded-full px-3 py-1 transition-all ${
+        activeTab === 'timer'
+          ? 'bg-violet-500/20 text-violet-300 border border-violet-400/40 shadow-[0_0_10px_rgba(167,139,250,0.2)]'
+          : 'text-slate-400 hover:text-slate-200 border border-transparent'
+      }`}
+    >
+      Timer
+    </button>
+  </div>
+  </div>
+
+    {activeTab === 'stopwatch' ? (
+    <>
+      <div className="flex flex-col gap-1 text-3xl font-mono font-bold text-cyan-400 border-b border-slate-800/80 mb-4 pb-5 items-center">
+        <div className="flex gap-1 text-7xl">
+            <span className="text-white">
+              {String(Math.floor(timeSpent / 3600)).padStart(2, '0')}
+            </span>
+            <span className="text-slate-500 mx-1">:</span>
+            <span className="text-violet-400 drop-shadow-[0_0_12px_rgba(167,139,250,0.4)]">
+              {String(Math.floor((timeSpent % 3600) / 60)).padStart(2, '0')}
+            </span>
+            <span className="text-slate-500 mx-1">:</span>
+            <span className="text-violet-400 drop-shadow-[0_0_12px_rgba(167,139,250,0.4)]">
+              {String(Math.floor(timeSpent % 60)).padStart(2, '0')}
+            </span>
+        </div>
+            <div className="flex gap-4  p-1 text-xs font-medium">
+            <button  className="rounded-md bg-indigo-950/60  hover:bg-slate-800 text-white text-xl px-4 py-1" onClick={() => setIsRunning(!isRunning)}>
+                {isRunning ? 'Pause' : 'Start'}
+            </button>
+            <button  className="rounded-md bg-slate-900/60  hover:bg-slate-800 text-white text-xl px-4 py-1" onClick={() => {setTimeSpent(0) ; setIsRunning(false)}}>
+                Reset
+            </button>
+            </div>
+        </div>
+    </>
+    ) : (
+  <div className="flex flex-col gap-1 text-3xl font-mono font-bold text-cyan-400 border-b border-slate-800/80 mb-4 pb-5 items-center">
+    {timeLeft > 0 ? (
+      <div className="flex gap-1 text-7xl">
+            <span className="text-white">
+              {String(Math.floor(timeLeft / 3600)).padStart(2, '0')}
+            </span>
+            <span className="text-slate-500 mx-1">:</span>
+            <span className="text-violet-400 drop-shadow-[0_0_12px_rgba(167,139,250,0.4)]">
+              {String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0')}
+            </span>
+            <span className="text-slate-500 mx-1">:</span>
+            <span className="text-violet-400 drop-shadow-[0_0_12px_rgba(167,139,250,0.4)]">
+              {String(Math.floor(timeLeft % 60)).padStart(2, '0')}
+            </span>
+      </div>
+    ) : (
+      <div className="flex items-center justify-center gap-2 font-mono font-bold">
+  {/* Hours */}
+      <div className="flex flex-col items-center">
+        <input
+          type="text"
+          inputMode="numeric"
+          placeholder="00"
+          value={inputH}
+          onChange={(e) => handleTimeInput(e.target.value, setInputH, 99)}
+          onKeyDown={(e) => e.key === 'Enter' && handleStartPause()}
+          className="w-24 bg-slate-900/80 border border-slate-800 focus:border-violet-400/70 focus:outline-none rounded-xl py-2 text-center text-5xl text-white placeholder:text-slate-700 transition-colors"
+        />
+        <span className="text-[10px] text-slate-500 mt-1.5 tracking-widest">HRS</span>
+      </div>
+
+      <span className="text-4xl text-slate-600 pb-5">:</span>
+
+      {/* Minutes */}
+      <div className="flex flex-col items-center">
+        <input
+          type="text"
+          inputMode="numeric"
+          placeholder="00"
+          value={inputM}
+          onChange={(e) => handleTimeInput(e.target.value, setInputM, 59)}
+          onKeyDown={(e) => e.key === 'Enter' && handleStartPause()}
+          className="w-24 bg-slate-900/80 border border-slate-800 focus:border-violet-400/70 focus:outline-none rounded-xl py-2 text-center text-5xl text-violet-400 placeholder:text-slate-700 transition-colors"
+        />
+        <span className="text-[10px] text-slate-500 mt-1.5 tracking-widest">MIN</span>
+      </div>
+
+      <span className="text-4xl text-slate-600 pb-5">:</span>
+
+      {/* Seconds */}
+      <div className="flex flex-col items-center">
+        <input
+          type="text"
+          inputMode="numeric"
+          placeholder="00"
+          value={inputS}
+          onChange={(e) => handleTimeInput(e.target.value, setInputS, 59)}
+          onKeyDown={(e) => e.key === 'Enter' && handleStartPause()}
+          className="w-24 bg-slate-900/80 border border-slate-800 focus:border-violet-400/70 focus:outline-none rounded-xl py-2 text-center text-5xl text-violet-400 placeholder:text-slate-700 transition-colors"
+        />
+        <span className="text-[10px] text-slate-500 mt-1.5 tracking-widest">SEC</span>
+      </div>
+    </div>
+    )}
+
+    <div className="flex gap-4  p-1 text-xs font-medium">
+      <button className="rounded-md bg-indigo-950/60  hover:bg-slate-800 text-white text-xl px-4 py-1" onClick={handleStartPause}>
+        {isRunning ? 'Pause' : 'Start'}
+      </button>
+      <button className="rounded-md bg-slate-900/60 hover:bg-slate-800 text-white text-xl px-4 py-1" onClick={() => {setTimeLeft(0) ; setIsRunning(false); setInputH(''); setInputM(''); setInputS('')}}>
+        Reset
+      </button>
+    </div>
+  </div>
+)}
+
+
+    <div className="flex justify-between items-center w-full text-xs font-mono pt-1">
+      <span className="text-slate-400">
+        All-Time Log:{' '}
+        <strong className="text-violet-400 font-semibold">
+          {Math.floor(totaltime / 3600)}hrs{' '}
+          {Math.floor((totaltime / 60) % 60)}mins{' '}
+          {Math.floor(totaltime % 60)}secs
+        </strong>
+      </span>
+
+      <button
+        onClick={() => setTotalTime(0)}
+        className="px-2.5 py-1 rounded-md bg-slate-900/80 text-slate-400 border border-slate-800 hover:bg-rose-500/15 hover:text-rose-400 hover:border-rose-500/40 transition-colors"
+      >
+        Reset
+      </button>
+    </div>
+  </div>
+  </>
+);
+    }
