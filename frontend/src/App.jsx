@@ -3,6 +3,7 @@ import './App.css'
 import { Pomodoro } from './components/Pomodoro'
 import { Checklist } from './components/Checklist'
 import { Noteboard } from './components/noteboard'
+import { Ambientmixer } from './components/ambientmixer'
 
 function LiveClock() {
   const [now, setNow] = useState(() => new Date());
@@ -50,7 +51,7 @@ function Main(){
     
     {/* 1. Ambient Mixer (Top-Left) */}
     <section className="bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4">
-      Ambient Mixer
+      <Ambientmixer />
     </section>
 
     {/* 2. Pomodoro Timer (Top-Center) */}
