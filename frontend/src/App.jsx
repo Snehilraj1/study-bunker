@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react'
 import './App.css'
+import logo from './assets/logo.png'
 import { Pomodoro } from './components/Pomodoro'
 import { Checklist } from './components/Checklist'
 import { Noteboard } from './components/noteboard'
 import { Ambientmixer } from './components/ambientmixer'
-import {Vintagephone} from './components/vintagephone'
+import { Vintagephone } from './components/vintagephone'
 
 function LiveClock() {
   const [now, setNow] = useState(() => new Date());
@@ -14,7 +15,6 @@ function LiveClock() {
       setNow(new Date());
     }, 1000);
 
-    // Cleanup prevents duplicate intervals in React StrictMode
     return () => clearInterval(timerId);
   }, []);
 
@@ -25,7 +25,7 @@ function LiveClock() {
   });
 
   return (
-    <div className="text-lg font-mono font-bold tracking-wider text-slate-100">
+    <div className="text-sm sm:text-lg font-mono font-bold tracking-wider text-slate-100 shrink-0">
       {formattedTime}
     </div>
   );
@@ -33,12 +33,16 @@ function LiveClock() {
 
 function Navbar() {
   return (
-    <nav className='flex bg-[#090e1a] justify-between text-white h-14 items-center px-6'>
-      <div className='flex gap-2 items-center'>
-        <img src='src/assets/logo.png' alt='Logo' className='h-12 w-12'></img>
-        <div className='flex flex-col '>
-        <span className='text-cyan-400 text-2xl font-mono font-bold tracking-wider '>Study Bunker</span>
-        <span className='text-slate-400 text-sm font-mono font-bold tracking-wider '>Solo Mode • Local Session</span>
+    <nav className="flex bg-[#090e1a] justify-between text-white min-h-14 py-2 items-center px-3 sm:px-6 border-b border-slate-800/60">
+      <div className="flex gap-2 sm:gap-2.5 items-center min-w-0">
+        <img src={logo} alt="Logo" className="h-9 w-9 sm:h-12 sm:w-12 shrink-0 object-contain" />
+        <div className="flex flex-col min-w-0">
+          <span className="text-cyan-400 text-lg sm:text-2xl font-mono font-bold tracking-wider truncate">
+            Study Bunker
+          </span>
+          <span className="text-slate-400 text-[11px] sm:text-sm font-mono font-bold tracking-wider truncate">
+            Solo Mode • Local Session
+          </span>
         </div>
       </div>
       <LiveClock />
@@ -46,40 +50,44 @@ function Navbar() {
   )
 }
 
-function Main(){
+function Main() {
   return (
-  <main className="flex-1 min-h-0 p-4 grid grid-cols-1 lg:grid-cols-[1fr_1fr_340px] grid-rows-[1fr_1.15fr] gap-4">
-    
-    {/* 1. Ambient Mixer (Top-Left) */}
-    <section className="bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4">
-      <Ambientmixer />
-    </section>
+    <main className="flex-1 lg:min-h-0 p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-[1fr_1fr_340px] lg:grid-rows-[1fr_1.15fr] gap-4">
+      
+      {/* 1. Ambient Mixer (Top-Left) */}
+      <section className="bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4 min-w-0">
+        <Ambientmixer />
+      </section>
 
-    {/* 2. Pomodoro Timer (Top-Center) */}
-    <section className="bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4">
-      <Pomodoro />
-    </section>
+      {/* 2. Pomodoro Timer (Top-Center) */}
+      <section className="bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4 min-w-0">
+        <Pomodoro />
+      </section>
 
-    {/* 3. Vintage Phone (Right Column, spans 2 rows) */}
-    <aside className="lg:row-span-2 bg-slate-900 border-2 border-slate-700/80 rounded-[28px] p-4">
-      <Vintagephone />
-    </aside>
+      {/* 3. Vintage Phone (Right Column on Desktop, Stacked Card on Mobile/Tablet) */}
+      <aside className="lg:row-span-2 bg-slate-900 border-2 border-slate-700/80 rounded-[28px] p-4 min-w-0">
+        <Vintagephone />
+      </aside>
 
-    {/* 4. Task Checklist + Sticky Board (Bottom-Left, spans 2 columns) */}
-    <section className="lg:col-span-2 bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-2 gap-4 min-h-0">
-      <div className="bunker-scroll border-r border-slate-800/80 pr-4 min-h-0"><Checklist /></div>
-      <div className='bunker-scroll border-r border-slate-800/80 pr-4 min-h-0'><Noteboard /></div>
-    </section>
+      {/* 4. Task Checklist + Sticky Board (Bottom-Left, spans 2 columns on Desktop) */}
+      <section className="lg:col-span-2 bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-2 gap-4 lg:min-h-0 min-w-0">
+        <div className="bunker-scroll border-b md:border-b-0 md:border-r border-slate-800/80 pb-4 md:pb-0 md:pr-4 lg:min-h-0 min-w-0">
+          <Checklist />
+        </div>
+        <div className="bunker-scroll lg:min-h-0 min-h-[240px] min-w-0">
+          <Noteboard />
+        </div>
+      </section>
 
-  </main>
+    </main>
   )
 }
-function App() {
 
+function App() {
   return (
-    <div className='h-screen w-screen flex flex-col overflow-hidden bg-[#070b14]'>
-    <Navbar />
-    <Main />
+    <div className="min-h-screen w-full flex flex-col bg-[#070b14]">
+      <Navbar />
+      <Main />
     </div>
   )
 }
