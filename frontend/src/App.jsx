@@ -4,6 +4,7 @@ import { Pomodoro } from './components/Pomodoro'
 import { Checklist } from './components/Checklist'
 import { Noteboard } from './components/noteboard'
 import { Ambientmixer } from './components/ambientmixer'
+import {Vintagephone} from './components/vintagephone'
 
 function LiveClock() {
   const [now, setNow] = useState(() => new Date());
@@ -60,8 +61,8 @@ function Main(){
     </section>
 
     {/* 3. Vintage Phone (Right Column, spans 2 rows) */}
-    <aside className="lg:row-span-2 bg-[#0d1322] border-2 border-cyan-500/40 rounded-[28px] p-4">
-      Vintage Phone
+    <aside className="lg:row-span-2 bg-slate-900 border-2 border-slate-700/80 rounded-[28px] p-4">
+      <Vintagephone />
     </aside>
 
     {/* 4. Task Checklist + Sticky Board (Bottom-Left, spans 2 columns) */}
