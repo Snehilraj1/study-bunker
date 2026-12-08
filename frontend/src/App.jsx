@@ -66,7 +66,7 @@ function Main(){
     {/* 4. Task Checklist + Sticky Board (Bottom-Left, spans 2 columns) */}
     <section className="lg:col-span-2 bg-[#0d1322] border border-slate-800/90 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-2 gap-4 min-h-0">
       <div className="bunker-scroll border-r border-slate-800/80 pr-4 min-h-0"><Checklist /></div>
-      <div><Noteboard /></div>
+      <div className='bunker-scroll border-r border-slate-800/80 pr-4 min-h-0'><Noteboard /></div>
     </section>
 
   </main>
