@@ -74,7 +74,7 @@ function Main() {
         <div className="bunker-scroll border-b md:border-b-0 md:border-r border-slate-800/80 pb-4 md:pb-0 md:pr-4 lg:min-h-0 min-w-0">
           <Checklist />
         </div>
-        <div className="bunker-scroll lg:min-h-0 min-h-[240px] min-w-0">
+        <div className="bunker-scroll lg:min-h-0 min-h-60 min-w-0">
           <Noteboard />
         </div>
       </section>

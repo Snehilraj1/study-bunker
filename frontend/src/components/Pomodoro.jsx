@@ -1,5 +1,21 @@
 import { useState, useEffect } from 'react';
 
+function checknotificationperm(){
+  if ('Notification' in window && Notification.permission === 'default') {
+  Notification.requestPermission();
+  }
+}
+
+function sendNotification(){
+  if ('Notification' in window && Notification.permission === 'granted'){
+    new Notification(
+      "Session Timer Ended", {
+        body: "Your Timer is Up!! Relax Now!!"
+      }
+    )
+  }
+}
+
 export function Pomodoro() {
   const [activeTab, setActiveTab] = useState('stopwatch');
   const [timeSpent, setTimeSpent] = useState(0);
@@ -28,6 +44,7 @@ export function Pomodoro() {
       return;
     }
 
+    checknotificationperm();
     if (timeLeft > 0) {
       setIsRunning(true);
       return;
@@ -49,6 +66,7 @@ export function Pomodoro() {
       if (activeTab === 'timer') {
         setTimeLeft((prevTime) => {
           if (prevTime <= 1) {
+            sendNotification();
             setIsRunning(false);
             return 0;
           }
@@ -228,3 +246,5 @@ export function Pomodoro() {
     </div>
   );
 }
+
+
