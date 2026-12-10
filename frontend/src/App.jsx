@@ -6,6 +6,8 @@ import { Checklist } from './components/Checklist'
 import { Noteboard } from './components/noteboard'
 import { Ambientmixer } from './components/ambientmixer'
 import { Vintagephone } from './components/vintagephone'
+import { SiGithub } from '@icons-pack/react-simple-icons';
+
 
 function LiveClock() {
   const [now, setNow] = useState(() => new Date());
@@ -45,9 +47,22 @@ function Navbar() {
           </span>
         </div>
       </div>
-      <LiveClock />
+
+      <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+        <a
+          href="https://github.com/Snehilraj1"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub Repository"
+          title="View Source on GitHub"
+          className="p-1.5 sm:p-2 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-400/40 transition-colors"
+        >
+          <SiGithub size={20} />
+        </a>
+        <LiveClock />
+      </div>
     </nav>
-  )
+  );
 }
 
 function Main() {
@@ -78,8 +93,8 @@ function Main() {
           <Noteboard />
         </div>
       </section>
-
     </main>
+    
   )
 }
 
