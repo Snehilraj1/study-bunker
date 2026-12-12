@@ -62,24 +62,39 @@ export function Pomodoro() {
   useEffect(() => {
     if (!isRunning) return;
 
-    const timerId = setInterval(() => {
+    const startTime = Date.now();
+    const initialTimeLeft = timeLeft;
+    const initialTimeSpent = timeSpent;
+    const initialTotalTime = totaltime;
+
+    const syncClock = () => {
+      const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+
       if (activeTab === 'timer') {
-        setTimeLeft((prevTime) => {
-          if (prevTime <= 1) {
-            sendNotification();
-            setIsRunning(false);
-            return 0;
-          }
-          return prevTime - 1;
-        });
+        const remaining = Math.max(0, initialTimeLeft - elapsedSeconds);
+        const actualLogged = Math.min(elapsedSeconds, initialTimeLeft);
+
+        setTimeLeft(remaining);
+        setTotalTime(initialTotalTime + actualLogged);
+
+        if (remaining === 0) {
+          sendNotification();
+          setIsRunning(false);
+        }
       } else {
-        setTimeSpent((prevTime) => prevTime + 1);
+        setTimeSpent(initialTimeSpent + elapsedSeconds);
+        setTotalTime(initialTotalTime + elapsedSeconds);
       }
+    };
 
-      setTotalTime((prev) => prev + 1);
-    }, 1000);
+    const timerId = setInterval(syncClock, 250);
+    document.addEventListener('visibilitychange', syncClock);
 
-    return () => clearInterval(timerId);
+    return () => {
+      clearInterval(timerId);
+      document.removeEventListener('visibilitychange', syncClock);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isRunning, activeTab]);
 
   useEffect(() => {
